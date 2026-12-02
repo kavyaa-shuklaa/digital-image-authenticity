@@ -1,46 +1,169 @@
-# digital-image-authenticity
-An image authenticity system that combines digital forensics and AI to detect potential manipulation and create evidence-based reports.
-This is my first major personal project. It explores how digital forensics and AI can be used to analyze images and identify potential manipulation or synthetic content.
+# 🔍 Digital Image Authenticity
 
-__Current Features__
-SHA-256 digital fingerprinting,
-Unique image analysis IDs,
-EXIF metadata extraction,
-Image property analysis,
-JPEG quantization analysis,
-Image-to-image comparison,
-JSON evidence generation.
+**Can we really trust what we see?**
 
-__Planned Features__
-Perceptual image hashing,
-Pixel-level forensic analysis,
-AI-generated image detection,
-Manipulation detection,
-Evidence scoring,
-Automated PDF evidence reports.
+A personal project exploring digital image forensics, image manipulation detection, and evidence generation.
 
-The project is currently under development.
+Ever looked at an image and wondered whether it's actually real? That's the question behind this project!
 
-## Current Progress
+I built this project to explore how Python, digital forensics, and AI-related techniques can help us investigate images, identify suspicious patterns, and document our findings.
 
-### Version 2 — Initial Forensic Analysis
+It's also been a fun way for me to learn more about cybersecurity, image processing, and the fascinating world of digital forensics. 🕵️‍♀️
 
-The project has now moved beyond basic metadata extraction and started looking at the actual characteristics of an image.
+---
 
-So far, I've added:
-- SHA-256 hashing and image metadata extraction
-- EXIF and JPEG quantization analysis
-- Basic noise and spatial noise analysis
-- Initial Error Level Analysis (ELA)
-- Single-image forensic analysis
-- Image-to-image comparison
-- A findings layer that turns technical results into easier-to-understand explanations
-- Separate storage for detailed analysis and user-facing findings
+## 💡 What does this project do?
 
-### Upcoming updates
+The system analyzes digital images using different forensic techniques and generates structured results to help assess their integrity.
 
-- Generate visual ELA maps
-- Start building the user interface
-- Generate a user-friendly forensic PDF report
-- Improve how image anomalies are detected and interpreted
-- Experiment with AI-based manipulation detection
+Here's what I've implemented so far:
+
+### 🖼️ 1. Image Metadata Analysis
+- Extracts image dimensions, file size, and other properties.
+- Retrieves available EXIF metadata.
+- Generates SHA-256 hashes for image identification and integrity verification.
+- Examines JPEG quantization tables.
+- Assigns unique analysis IDs.
+
+### 🔬 2. Digital Forensic Analysis
+
+A little detective work behind the scenes!
+
+- **Noise Analysis:** Examines noise patterns in images.
+- **Spatial Noise Analysis:** Studies noise variations across image regions.
+- **Error Level Analysis (ELA):** Highlights differences that may indicate unusual editing or compression patterns.
+- **Image Comparison:** Compares images to identify differences.
+- **Automated Findings:** Generates human-readable observations from the analysis.
+
+### 📁 3. Evidence Generation
+- Saves image analysis results in JSON format.
+- Stores forensic analysis results separately.
+- Generates structured findings.
+- Maintains image integrity information.
+
+### 📄 4. PDF Evidence Report Generation
+
+One of the major additions to the project!
+
+Using a dedicated `report_generator.py` module, the system can generate PDF reports containing:
+
+- Image metadata and identification details.
+- Forensic analysis results.
+- Findings and observations.
+- Evidence integrity information.
+- Report documentation.
+
+The idea is to make the results easier to understand, share, and use as supporting documentation.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming |
+| Pillow (PIL) | Image processing and metadata |
+| NumPy | Numerical and noise analysis |
+| JSON | Structured evidence storage |
+| PDF generation | Forensic report creation |
+
+---
+
+## 📂 Project Structure
+
+```text
+digital-image-authenticity/
+│
+├── app.py
+├── main.py
+├── report_generator.py
+├── requirements-evidence-report.txt
+├── README.md
+├── .gitignore
+│
+├── images/
+│   └── Test images
+│
+└── reports/
+    └── Generated PDF reports
+```
+
+---
+
+## 🚀 Getting Started
+
+Want to try it out? Here's how!
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/kavyaa-shuklaa/digital-image-authenticity.git
+```
+
+### 2. Enter the project folder
+
+```bash
+cd digital-image-authenticity
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate it (Windows)
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 5. Install dependencies
+
+```bash
+pip install -r requirements-evidence-report.txt
+```
+
+### 6. Add images and run the application
+
+Place your test images in the `images/` folder and run the appropriate project entry point.
+
+Check the generated JSON files and PDF reports in the output folders.
+
+---
+
+## 🧪 A Note on Forensic Accuracy
+
+An important thing I've learned while working on this project is that detecting an anomaly doesn't automatically mean detecting manipulation.
+
+ELA, noise patterns, and metadata can provide useful clues, but none of them independently prove that an image is fake or authentic.
+
+The system is designed to assist with preliminary analysis and evidence documentation, not replace expert forensic examination.
+
+---
+
+## 🗺️ What's Next?
+
+This project is still evolving, and I have plenty of ideas for where to take it!
+
+- [ ] Visual ELA maps and heatmaps.
+- [ ] More advanced image manipulation detection.
+- [ ] AI-generated image detection.
+- [ ] Perceptual hashing.
+- [ ] Testing with labelled original and manipulated image datasets.
+- [ ] Improved interface and visualization.
+- [ ] More comprehensive evidence verification.
+
+---
+
+## 👩‍💻 A Little About the Project
+
+This is one of my personal projects, built out of curiosity about cybersecurity and the ways digital images can be manipulated.
+
+What started as an exploration of image metadata gradually grew into a project involving forensic analysis, automated findings, and PDF evidence generation.
+
+There's still a lot to learn and improve, but that's part of the fun!
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
