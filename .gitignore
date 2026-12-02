@@ -1,19 +1,23 @@
-# Python
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
 
 # Virtual environment
 venv/
+.venv/
 
-# Personal test images
-images/
+# IDE files
+.vscode/
 
-# Generated evidence
-evidence.json
-comparison.json
+# Sensitive or personal evidence
+images/personal/
+*.env
 
-# Generated reports
+# Generated reports and analysis
 reports/
-ela_temp.jpg
+evidence.json
 forensic_results.json
 findings.json
+report_results.json
+comparison.json
+failed_files.json
